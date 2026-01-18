@@ -1,0 +1,17 @@
+name: My First CI Pipeline (Windows)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Run echo command
+      run: echo Hello DevOps 🚀 Pipeline is running on Windows!
