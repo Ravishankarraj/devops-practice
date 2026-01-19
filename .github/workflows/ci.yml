@@ -1,4 +1,4 @@
-name: My First CI Pipeline (Windows)
+name: CI Docker Build
 
 on:
   push:
@@ -6,12 +6,12 @@ on:
       - main
 
 jobs:
-  build:
-    runs-on: windows-latest
+  docker-build:
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Run echo command
-      run: echo Hello DevOps 🚀 Pipeline is running on Windows!
+    - name: Build Docker image
+      run: docker build -t my-ci-image -f docker-demo/Dockerfile .
